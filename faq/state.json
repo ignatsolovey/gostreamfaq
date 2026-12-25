@@ -1,0 +1,408 @@
+{
+ "tracked_since": "2026-12-25",
+ "questions": {
+  "Q01": {
+   "hash": "a42faf2f4c4472cc",
+   "changed": null
+  },
+  "Q02": {
+   "hash": "f03fbd00018debfe",
+   "changed": null
+  },
+  "Q02a": {
+   "hash": "59325b27d58a95ab",
+   "changed": null
+  },
+  "Q03": {
+   "hash": "ecd5dcef3099f47a",
+   "changed": null
+  },
+  "Q04": {
+   "hash": "9cc95dbfdb2f9a44",
+   "changed": null
+  },
+  "Q05": {
+   "hash": "43c864add8db984a",
+   "changed": null
+  },
+  "Q06": {
+   "hash": "fefa5d7f306a5e76",
+   "changed": null
+  },
+  "Q06a": {
+   "hash": "caf216089e758878",
+   "changed": null
+  },
+  "Q07": {
+   "hash": "a5c2289d218b16a6",
+   "changed": null
+  },
+  "Q08": {
+   "hash": "0bea3c74198ce165",
+   "changed": null
+  },
+  "Q09": {
+   "hash": "a60a45d5cd061ba5",
+   "changed": null
+  },
+  "Q10": {
+   "hash": "f7dab33e273b64e0",
+   "changed": null
+  },
+  "Q11": {
+   "hash": "87915a0fae42a414",
+   "changed": null
+  },
+  "Q12": {
+   "hash": "cb87a179e6a1d1c9",
+   "changed": null
+  },
+  "Q13": {
+   "hash": "944e4d15316a07cf",
+   "changed": null
+  },
+  "Q14": {
+   "hash": "637f9803aef3e069",
+   "changed": null
+  },
+  "Q15": {
+   "hash": "31fad5cb3b992ee8",
+   "changed": null
+  },
+  "Q16": {
+   "hash": "9492f8a28708ed02",
+   "changed": null
+  },
+  "Q17": {
+   "hash": "97d4007bd00cd272",
+   "changed": null
+  },
+  "Q18": {
+   "hash": "c1ca0a334631d2c4",
+   "changed": null
+  },
+  "Q19": {
+   "hash": "8bb290d3f48e6b72",
+   "changed": null
+  },
+  "Q20": {
+   "hash": "a171a60086ca92c9",
+   "changed": null
+  },
+  "Q21": {
+   "hash": "a659d14f19de46e1",
+   "changed": null
+  },
+  "Q22": {
+   "hash": "774a4b20e4935e8b",
+   "changed": null
+  },
+  "Q22a": {
+   "hash": "34b4e476495fc985",
+   "changed": null
+  },
+  "Q23": {
+   "hash": "cc012947e1562146",
+   "changed": null
+  },
+  "Q24": {
+   "hash": "ee89a43f3c459c8c",
+   "changed": null
+  },
+  "Q25": {
+   "hash": "ac9782a446f4ddfc",
+   "changed": null
+  },
+  "Q25a": {
+   "hash": "335bed8703265788",
+   "changed": null
+  },
+  "Q26": {
+   "hash": "9e956daf4050c0f6",
+   "changed": null
+  },
+  "Q27": {
+   "hash": "d799d46c2f9da899",
+   "changed": null
+  },
+  "Q28": {
+   "hash": "70e899e1b7bc74a8",
+   "changed": null
+  },
+  "Q29": {
+   "hash": "e2833327cfb73794",
+   "changed": null
+  },
+  "Q30": {
+   "hash": "be666e6946172d17",
+   "changed": null
+  },
+  "Q31": {
+   "hash": "eb8221a1b4ee84be",
+   "changed": null
+  },
+  "Q32": {
+   "hash": "cc61f3415cb41699",
+   "changed": null
+  },
+  "Q33": {
+   "hash": "c1c9aede7ebefe1d",
+   "changed": null
+  },
+  "Q34": {
+   "hash": "3dcefd067ffecb25",
+   "changed": null
+  },
+  "Q35": {
+   "hash": "f280d0975e69414f",
+   "changed": null
+  },
+  "Q36": {
+   "hash": "bd541240dcb90617",
+   "changed": null
+  },
+  "Q37": {
+   "hash": "1d457b385b3d8fb9",
+   "changed": null
+  },
+  "Q38": {
+   "hash": "747b116b7f68e7bc",
+   "changed": null
+  },
+  "Q39": {
+   "hash": "4bc01e3f16bdcd51",
+   "changed": null
+  },
+  "Q40": {
+   "hash": "3c441f6708235364",
+   "changed": null
+  },
+  "Q41": {
+   "hash": "501a44871439b1e5",
+   "changed": null
+  },
+  "Q42": {
+   "hash": "95bff5604371fb14",
+   "changed": null
+  },
+  "Q43": {
+   "hash": "aefda85b20db3f2b",
+   "changed": null
+  },
+  "Q44": {
+   "hash": "4e7e617ed7a454fd",
+   "changed": null
+  },
+  "Q44a": {
+   "hash": "5576f40e5913274c",
+   "changed": null
+  },
+  "Q45": {
+   "hash": "bc2988f16a09c10e",
+   "changed": null
+  },
+  "Q46": {
+   "hash": "b5492fefecf826f8",
+   "changed": null
+  },
+  "Q47": {
+   "hash": "802d2bd071038ff0",
+   "changed": null
+  },
+  "Q48": {
+   "hash": "7cca5fa5ec063dbc",
+   "changed": null
+  },
+  "Q49": {
+   "hash": "d249eee3255d72fe",
+   "changed": null
+  },
+  "Q50": {
+   "hash": "4eedb90df836ccff",
+   "changed": null
+  },
+  "Q51": {
+   "hash": "66a83740c1c4e80d",
+   "changed": null
+  },
+  "Q52": {
+   "hash": "abaa30099c092e77",
+   "changed": null
+  },
+  "Q53": {
+   "hash": "33296c14b4745b05",
+   "changed": null
+  },
+  "Q54": {
+   "hash": "dfeca890cb845911",
+   "changed": null
+  },
+  "Q55": {
+   "hash": "87ec16b01e32c432",
+   "changed": null
+  },
+  "Q56": {
+   "hash": "f628fd8d23732836",
+   "changed": null
+  },
+  "Q57": {
+   "hash": "7a173ec32a2b51a8",
+   "changed": null
+  },
+  "Q58": {
+   "hash": "3ecf23eeccf16956",
+   "changed": null
+  },
+  "Q59": {
+   "hash": "557f63efa8a02ccd",
+   "changed": null
+  },
+  "Q60": {
+   "hash": "a61f8793a8bdb134",
+   "changed": null
+  },
+  "Q61": {
+   "hash": "70dddefcb135c82e",
+   "changed": null
+  },
+  "Q62": {
+   "hash": "5d8cc8c0be4dbab1",
+   "changed": null
+  },
+  "Q62a": {
+   "hash": "909eb4fba5ac7738",
+   "changed": null
+  },
+  "Q63": {
+   "hash": "b5b1978c6cb4de19",
+   "changed": null
+  },
+  "Q64": {
+   "hash": "189541220ef89300",
+   "changed": null
+  },
+  "Q65": {
+   "hash": "ffcef22dcf0a6940",
+   "changed": null
+  },
+  "Q65a": {
+   "hash": "e0dd789c1ca7d70a",
+   "changed": null
+  },
+  "Q66": {
+   "hash": "0ec9722749247f41",
+   "changed": null
+  },
+  "Q67": {
+   "hash": "91b19869d2edc248",
+   "changed": null
+  },
+  "Q67a": {
+   "hash": "34774a9f9d395b25",
+   "changed": null
+  },
+  "Q68": {
+   "hash": "081afc1eaaa4ecd4",
+   "changed": null
+  },
+  "Q69": {
+   "hash": "71ba84038db84208",
+   "changed": null
+  },
+  "Q70": {
+   "hash": "5f3cca8ff126e6fc",
+   "changed": null
+  },
+  "Q71": {
+   "hash": "872f4295dc3be189",
+   "changed": null
+  },
+  "Q72": {
+   "hash": "ea20771ff09b49be",
+   "changed": null
+  },
+  "Q73": {
+   "hash": "fd644b6b72c06061",
+   "changed": null
+  },
+  "Q74": {
+   "hash": "a58df802fc158b21",
+   "changed": null
+  },
+  "Q75": {
+   "hash": "0c708c05236e06a5",
+   "changed": null
+  },
+  "Q76": {
+   "hash": "02956bf419211618",
+   "changed": null
+  },
+  "Q77": {
+   "hash": "16e3ec1af9fc0e7a",
+   "changed": null
+  },
+  "Q78": {
+   "hash": "863e4c910ddb1db2",
+   "changed": null
+  },
+  "Q79": {
+   "hash": "4d5498ac52319595",
+   "changed": null
+  },
+  "Q80": {
+   "hash": "1a997c09d4560922",
+   "changed": null
+  },
+  "Q81": {
+   "hash": "4c4212a89865af8b",
+   "changed": null
+  },
+  "Q82": {
+   "hash": "5a5da209cc91cfc6",
+   "changed": null
+  },
+  "Q83": {
+   "hash": "47faf7d3af374b0a",
+   "changed": null
+  },
+  "Q84": {
+   "hash": "9c89c4eb23882a33",
+   "changed": null
+  },
+  "Q84a": {
+   "hash": "a2cb9dd2dacc631d",
+   "changed": null
+  },
+  "Q85": {
+   "hash": "b9f1ace2ffee03dc",
+   "changed": null
+  },
+  "Q86": {
+   "hash": "85abae9fee2a7540",
+   "changed": null
+  },
+  "Q87": {
+   "hash": "0efe8af0a479f68f",
+   "changed": null
+  },
+  "Q88": {
+   "hash": "7e2a575bdde41e03",
+   "changed": null
+  },
+  "Q89": {
+   "hash": "a932ece344a72c5b",
+   "changed": null
+  },
+  "Q90": {
+   "hash": "ba54d3cc9c6005b2",
+   "changed": null
+  }
+ },
+ "faq_version": "2026.12.26",
+ "firmware": {
+  "Deck/Duet": "2.4.1",
+  "Duet 8 ISO": "2.1.0",
+  "Deck 4K": "1.0.1",
+  "Omni 12 ISO": "2.0.1"
+ }
+}

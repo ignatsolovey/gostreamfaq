@@ -15,6 +15,7 @@ import datetime
 import difflib
 import hashlib
 import html
+import io
 import json
 import pathlib
 import re
@@ -25,6 +26,7 @@ import urllib.request
 from html.parser import HTMLParser
 
 from markdown_it import MarkdownIt
+from PIL import Image, ImageChops
 
 DOC_ID = "1pD_XA1s-hmBTWJNvuJbtYXO3kA4RqFOdjyqE76dGR5Q"
 DOC_URL = f"https://docs.google.com/document/d/{DOC_ID}"
@@ -121,6 +123,16 @@ def squeeze(s):
     return re.sub(r"[\W_]+", "", unicodedata.normalize("NFC", s))
 
 
+def keep_known(where, name, data):
+    """Google sends some pictures in slightly different files. One that looks the same keeps its saved file."""
+    new = Image.open(io.BytesIO(data)).convert("RGBA")
+    for old in sorted((FAQ / "img").glob(f"{where}-*")):
+        saved = Image.open(old).convert("RGBA")
+        if saved.size == new.size and max(hi for _, hi in ImageChops.difference(saved, new).getextrema()) <= 8:
+            return old.name, old.read_bytes()
+    return name, data
+
+
 def add_pictures(bodies, page_html):
     """Puts every picture after the paragraph it belongs to. Returns the picture files."""
     finder, files = Pictures(), {}
@@ -129,6 +141,7 @@ def add_pictures(bodies, page_html):
     groups, order = {}, []
     for where, kind, data, alt, near in finder.found:
         name = f"{where}-{hashlib.sha256(data).hexdigest()[:8]}.{kind.replace('jpeg', 'jpg')}"
+        name, data = keep_known(where, name, data)
         if (where, near) not in groups:
             order.append((where, near))
         groups.setdefault((where, near), []).append((name, data, alt))
@@ -245,7 +258,8 @@ def digest(title, body):
 
 
 def word_changes(old, new, limit=6):
-    a, b, rows = old.split(), new.split(), []
+    pic = lambda t: re.sub(r"!\[[^\]]*\]\(img/[^)]*-(\w+)\.\w+\)", r"(picture:\1)", t)
+    a, b, rows = pic(old).split(), pic(new).split(), []
     for tag, i, j, x, y in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
         if tag == "equal":
             continue
@@ -263,7 +277,7 @@ def word_changes(old, new, limit=6):
             rows.append(f"{ctx}added “{cut(now)}”")
         else:
             rows.append(f"{ctx}removed “{cut(was)}”")
-    rows = [re.sub(r"!\[[^\]]*\]\(img/[^)]*\)", "(picture)", r) for r in rows]
+    rows = [re.sub(r"\(picture:\w+\)", "(picture)", r) for r in rows]
     if len(rows) > limit:
         rows = rows[:limit] + [f"and {len(rows) - limit} more changes"]
     return [re.sub(r"[\[\]*`<>]|\((?:https?:)[^)\s]*\)", "", r) for r in rows]

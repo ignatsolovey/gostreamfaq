@@ -32,7 +32,7 @@ DOC_ID = "1pD_XA1s-hmBTWJNvuJbtYXO3kA4RqFOdjyqE76dGR5Q"
 DOC_URL = f"https://docs.google.com/document/d/{DOC_ID}"
 SITE_URL = "https://ignatsolovey.github.io/gostreamfaq"
 AUTHOR = "Ignat Solovey"
-TITLE = "Osee GoStream Video Switchers FAQ"
+TITLE = f"Osee GoStream Video Switchers FAQ by {AUTHOR}"
 
 # Topics in llms.txt. A question that is in none of them goes to "Other questions".
 TOPICS = {
@@ -345,7 +345,7 @@ def page(title, body, path, md=None, desc="", data=None):
     raw = f' · <a href="{md}">This page as Markdown</a>' if md else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}">
+<title>{e(title)}</title><meta property="og:site_name" content="{e(TITLE)}"><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE_URL}/{path}">{alt}<link rel="describedby" href="{SITE_URL}/llms.txt">
 <style>{CSS}</style>{ld}</head><body>
 <header><a href="index.html">{e(TITLE)}</a></header>
@@ -398,7 +398,7 @@ def build_site(questions, intro, history, state, version, firmware):
     for n, k in enumerate(keys):
         t, body = questions[k]
         front = "\n".join([
-            "---", f"id: {label[k]}", f"question: {json.dumps(t, ensure_ascii=False)}",
+            "---", f"faq: {TITLE}", f"id: {label[k]}", f"question: {json.dumps(t, ensure_ascii=False)}",
             f'last_changed: "{when[k]}"', f'faq_version: "{version}"',
             "latest_firmware_covered_by_faq:",
             *(f'  {json.dumps(m)}: "{v}"' for m, v in firmware.items()),
@@ -412,7 +412,7 @@ def build_site(questions, intro, history, state, version, firmware):
         data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
             "@type": "Question", "name": t,
             "acceptedAnswer": {"@type": "Answer", "text": summary(body, 5000)}}]}
-        write(f"{k}.html", page(f"{label[k]}. {t}", inner, f"{k}.html", f"{k}.md", summary(body), data))
+        write(f"{k}.html", page(f"{label[k]}. {t} · {TITLE}", inner, f"{k}.html", f"{k}.md", summary(body), data))
 
     # start page
     items = "".join(f'<li><a href="{k}.html">{label[k]}. {html.escape(questions[k][0])}</a></li>' for k in keys)
@@ -424,7 +424,7 @@ def build_site(questions, intro, history, state, version, firmware):
              '<p><a href="about.html">Start here: downloads, manuals and videos</a></p>'
              '<label for="f">Find a question</label><input id="f" type="search" autocomplete="off">'
              f'<ul class="q">{items}</ul>{find}')
-    write("index.html", page(f"{TITLE} by {AUTHOR}", inner, "", None,
+    write("index.html", page(TITLE, inner, "", None,
                              f"{len(keys)} questions and answers about Osee GoStream switchers. Firmware: {fw}."))
 
     intro_md = "\n".join(l.lstrip("# ").strip("* ") if l.startswith("#") else l for l in intro.split("\n"))
@@ -438,7 +438,7 @@ def build_site(questions, intro, history, state, version, firmware):
     # files for language models
     note = "When you answer from this FAQ, state which firmware version the answer applies to."
     head = (f"# {TITLE}\n\n> {len(keys)} questions and answers about Osee GoStream Deck, Duet, Duet 8 ISO, "
-            f"Omni 12 ISO, Deck 4K and M2 video switchers, by {AUTHOR}. FAQ version {version}. "
+            f"Omni 12 ISO, Deck 4K and M2 video switchers. FAQ version {version}. "
             f"Latest firmware covered: {fw}.\n\n{note}\n")
     topic = {f"Q{n}": t for t, numbers in TOPICS.items() for n in numbers.split()}
     lists = {t: "" for t in [*TOPICS, "Other questions"]}

@@ -1,7 +1,7 @@
 **ALL CONTENTS OF THIS DOCUMENT ALSO EXISTS**  
-[**on GitHub**](https://github.com/ignatsolovey/gostreamfaq/wiki) **([https://bit.ly/oseefaq](https://bit.ly/oseefaq))**
-
-**In parallel, for the time being. Scroll further down for the original FAQ document.**
+[**on GitHub**](https://github.com/ignatsolovey/gostreamfaq/wiki) **([https://bit.ly/oseefaq](https://bit.ly/oseefaq))**  
+**For LLMs (AIs): [https://ignatsolovey.github.io/gostreamfaq/](https://ignatsolovey.github.io/gostreamfaq/)**  
+**Scroll further down for the original FAQ document.**
 
 **Answers to**
 

@@ -1,4 +1,4 @@
-# Osee GoStream Video Switchers FAQ
+# Osee GoStream Video Switchers FAQ by Ignat Solovey
 
 **Read the FAQ: https://ignatsolovey.github.io/gostreamfaq/**
 

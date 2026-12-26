@@ -34,6 +34,20 @@ SITE_URL = "https://ignatsolovey.github.io/gostreamfaq"
 AUTHOR = "Ignat Solovey"
 TITLE = "Osee GoStream Video Switchers FAQ"
 
+# Topics in llms.txt. A question that is in none of them goes to "Other questions".
+TOPICS = {
+    "Models, inputs and outputs": "1 9 43 49 60 65 65a 66 80 82 83 84 85 87",
+    "Connecting cameras, computers and monitors": "2 3 4 8 28 30 34 35 36 37 50 56 64 70 78 81",
+    "Picture, Multiview and video formats": "16 25 31 32 33 38 58 71 74 75 77",
+    "Still images, logos and overlays": "17 21 44 44a 55",
+    "Recording, playback and storage": "18 19 20 42 45 47 48 53 67 67a 72 86 88",
+    "Streaming and network": "22 22a 23 24 46 54 61",
+    "NDI and SRT": "15 29 39 84a 90",
+    "Audio": "2a 10 59 62 62a 63 73",
+    "Firmware, software, macros and control": "11 12 13 14 25a 26 27 40 41 51 52 69 76 89",
+    "Power, repair and accessories": "5 6 6a 7 57 68 79",
+}
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FAQ = ROOT / "faq"
 SITE = ROOT / "site"
@@ -349,6 +363,20 @@ def summary(body, n=180):
     return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
 
 
+def link_note(title, body):
+    """Models and firmware versions that a question and its answer mention."""
+    text = re.sub(r"\]\([^)\s]*\)", "]", f"{title}\n{body}").replace("*", "")
+    models = [m for m, r in (("Deck", r"(?<!\bStream )\bDeck\b(?! 4K)|\bGSD\b"), ("Duet", r"\bDuet\b(?! 8)"),
+                             ("Duet 8 ISO", r"\bDuet 8\b"), ("Omni 12 ISO", r"\bOmni\b"),
+                             ("Deck 4K", r"\bDeck 4K\b"), ("M2", r"\bGoStream M2\b")) if re.search(r, text)]
+    number = r"(\d+\.\d+\.\d+)"
+    found = set(re.findall(rf"(?i)(?:firmware|f/w)(?: version)?s? {number}", text)
+                + re.findall(rf"{number}(?: (?:and|or) (?:later|newer))? for (?:the )?(?:GoStream )?(?:Deck|Duet|Omni)", text))
+    versions = sorted(found, key=lambda v: [int(n) for n in v.split(".")])
+    return "; ".join(filter(None, ["mentions " + ", ".join(models) if models else "",
+                                   "firmware " + ", ".join(versions) if versions else ""]))
+
+
 def build_site(questions, intro, history, state, version, firmware):
     shutil.rmtree(SITE, ignore_errors=True)
     SITE.mkdir()
@@ -412,8 +440,17 @@ def build_site(questions, intro, history, state, version, firmware):
     head = (f"# {TITLE}\n\n> {len(keys)} questions and answers about Osee GoStream Deck, Duet, Duet 8 ISO, "
             f"Omni 12 ISO, Deck 4K and M2 video switchers, by {AUTHOR}. FAQ version {version}. "
             f"Latest firmware covered: {fw}.\n\n{note}\n")
-    write("llms.txt", head + "\n## Questions\n\n"
-          + "".join(f"- [{label[k]}. {questions[k][0].replace('[', '(').replace(']', ')')}]({SITE_URL}/{k}.md)\n" for k in keys)
+    topic = {f"Q{n}": t for t, numbers in TOPICS.items() for n in numbers.split()}
+    lists = {t: "" for t in [*TOPICS, "Other questions"]}
+    for k in keys:
+        extra = link_note(*questions[k])
+        lists[topic.get(label[k], "Other questions")] += (
+            f"- [{label[k]}. {questions[k][0].replace('[', '(').replace(']', ')')}]({SITE_URL}/{k}.md)"
+            + (f": {extra}" if extra else "") + "\n")
+    write("llms.txt", head + "If the answer names no version, say that the FAQ covers firmware up to the versions above.\n\n"
+          "In the questions, GSD means GoStream Deck. The links lead to Markdown files. "
+          "To give people a link, use the same address with .html at the end.\n"
+          + "".join(f"\n## {t}\n\n{rows}" for t, rows in lists.items() if rows)
           + f"\n## Optional\n\n- [Whole FAQ in one file]({SITE_URL}/llms-full.txt)\n"
           f"- [Downloads, manuals and videos]({SITE_URL}/about.md)\n- [Recent changes]({SITE_URL}/changes.md)\n"
           f"- [Version history until December 2026]({SITE_URL}/version-history.md)\n")

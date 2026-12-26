@@ -284,7 +284,7 @@ def word_changes(old, new, limit=6):
         text = lambda t: re.sub(r"\]\([^)\s]*\)", "]", t)
         if was and now and text(was) == text(now):
             to = re.findall(r"\]\(([^)\s]*)\)", now)
-            rows.append(f"link on “{cut(text(now))}” now goes to {', '.join(to)}" if to else f"{ctx}link removed from “{cut(text(now))}”")
+            rows.append(f"{ctx}link on “{cut(text(now))}” now goes to {', '.join(to)}" if to else f"{ctx}link removed from “{cut(text(now))}”")
         elif was and now:
             rows.append(f"{ctx}was “{cut(was)}”, now “{cut(now)}”")
         elif now:
@@ -522,6 +522,14 @@ def main():
         (FAQ / f"{k}.md").unlink()
         log.append(f"- **Q{k[1:].lstrip('0')}** removed: {saved[k][0]}\n")
 
+    # the title page and the version history
+    parts = {"intro.md": ("Title page", "about", intro), "version-history.md": ("Version history", "version-history", history)}
+    for file, (name, where, text) in parts.items():
+        old = (FAQ / file).read_text("utf-8") if (FAQ / file).exists() else text
+        if old != text:
+            rows = word_changes(old, text) or ["only the layout changed"]
+            log.append(f"- **[{name}]({SITE_URL}/{where}.html)**\n" + "".join(f"  - {r}\n" for r in rows))
+
     # everything is fine: save
     for k, (t, body) in questions.items():
         (FAQ / f"{k}.md").write_text(f"# Q{k[1:].lstrip('0')}. {t}\n\n{body}", "utf-8")
@@ -529,7 +537,8 @@ def main():
     (FAQ / "img").mkdir()
     for name, data in files.items():
         (FAQ / "img" / name).write_bytes(data)
-    (FAQ / "intro.md").write_text(intro, "utf-8")
+    for file, (_, _, text) in parts.items():
+        (FAQ / file).write_text(text, "utf-8")
     state["questions"] = {k: state["questions"][k] for k in questions}
     state["faq_version"], state["firmware"] = version, firmware
     state_file.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", "utf-8")
@@ -539,7 +548,9 @@ def main():
     if first:
         rest = f"## {a.date}\n\nTracking started with {len(questions)} questions, FAQ version {version}.\n"
     elif log:
-        rest = f"## {a.date}\n\n" + "".join(log) + ("\n" + rest if rest else "")
+        today = f"## {a.date}\n\n"
+        earlier = rest.removeprefix(today)      # a second run on the same day goes under the same date
+        rest = today + "".join(log) + ("" if earlier != rest or not rest else "\n") + earlier
     ch.write_text(top + rest, "utf-8")
 
     build_site(questions, intro, history, state, version, firmware)

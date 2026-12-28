@@ -1,8 +1,7 @@
 **ALL CONTENTS OF THIS DOCUMENT ALSO EXISTS**  
 [**on GitHub**](https://github.com/ignatsolovey/gostreamfaq/wiki) **([https://bit.ly/oseefaq](https://bit.ly/oseefaq))**  
 **For LLMs (AIs): [https://ignatsolovey.github.io/gostreamfaq/](https://ignatsolovey.github.io/gostreamfaq/)**  
-**Scroll further down for the original FAQ document.**
-
+**Scroll further down for the original FAQ document.**  
 **Answers to**
 
 # **Frequently Asked Questions**
@@ -13,7 +12,7 @@
 
 # **by Ignat Solovey**
 
-Version 2026.12.26  
+Version 2026.12.28  
 100 questions and well over 100 answers
 
 **Firmware versions covered:**  
@@ -36,8 +35,9 @@ Version 2026.12.26
 [**Table of contents of this document**](https://ignatsolovey.github.io/gostreamfaq/)**,**  
 if you don’t want to see it in the side bar on the left.  
 Table of contents on desktop is also available in the top menu  
-of Google Documents: Extensions → Table of contents. Use word search too.
-
+of Google Documents: Extensions → Table of contents. Use word search too.  
+[**Android app rendition of this FAQ**](https://play.google.com/store/apps/details?id=com.vicksmedia.SmartViewerIndo), programmed by William Vick  
+with automatic updates and built-in search.  
 **Osee Technology Ltd. as a company and device manufacturer assumes NO responsibility**  
 **for any third-party apps, software, hardware or other products mentioned in this FAQ or elsewhere**  
 **in conjunction with switchers and monitors, and is NOT liable**  

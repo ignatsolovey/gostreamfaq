@@ -398,7 +398,7 @@
    "changed": null
   }
  },
- "faq_version": "2026.12.26",
+ "faq_version": "2026.12.28",
  "firmware": {
   "Deck/Duet": "2.4.1",
   "Duet 8 ISO": "2.1.0",

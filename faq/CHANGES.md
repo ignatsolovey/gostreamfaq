@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-28
+
+- **[Title page](https://ignatsolovey.github.io/gostreamfaq/about.html)**
+  - After “by Ignat Solovey Version”: was “2026.12.26”, now “2026.12.28”
+  - After “Use word search too.”: added “Android app rendition of this FAQ, programmed by William Vick with automatic updates and built-in search.”
+
 ## 2026-12-26
 
 - **[Title page](https://ignatsolovey.github.io/gostreamfaq/about.html)**

@@ -1,5 +1,15 @@
 # Changes
 
+## 2027-01-01
+
+- **[Q47](https://ignatsolovey.github.io/gostreamfaq/Q47.html)** GET VIDEO FILES FROM GSD? Can I get videos from a Deck/Duet over network? Can I use an SSD without an SD card and instead of SD card? Can I use them together? Can I have FTP access?
+  - After “to a card/SSD and”: removed “and”
+- **[Q51](https://ignatsolovey.github.io/gostreamfaq/Q51.html)** iPad app? MixEffect for Osee? Are or will GoStream switchers be supported by the MixEffect app for iPad?
+  - was “No. At least, not now, if ever.”, now “There is one.”
+  - After “wants to do it.”: removed “Repeating a part of Q13: there is a very basic third-party Android app for switching main sources. No …”
+- **[Version history](https://ignatsolovey.github.io/gostreamfaq/version-history.html)**
+  - After “minor corrections across different”: was “answers.”, now “answers. 2027.01.01 Changes to Q/A51.”
+
 ## 2026-12-28
 
 - **[Q88](https://ignatsolovey.github.io/gostreamfaq/Q88.html)** How Instant Replay in Omni 12 ISO works?
